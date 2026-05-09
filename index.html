@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LocalLink">
+  <meta name="theme-color" content="#FF6B35">
+  <meta name="description" content="Book autos, cabs, electricians, plumbers and more in Banaganapalli">
+  <meta name="application-name" content="LocalLink">
+  <meta name="msapplication-TileColor" content="#FF6B35">
+  <meta name="msapplication-TileImage" content="icons/icon-144.png">
+  <title>LocalLink – Banaganapalli Services</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Apple Touch Icons -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-72.png">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- Apple Splash Screens (iPhone & iPad) -->
+  <link rel="apple-touch-startup-image"
+    media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)"
+    href="splash/splash-390x844.png">
+  <link rel="apple-touch-startup-image"
+    media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)"
+    href="splash/splash-414x896.png">
+  <link rel="apple-touch-startup-image"
+    media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)"
+    href="splash/splash-375x812.png">
+
+  <style>
+    /* ─── Splash / Loading Screen ─── */
+    #pwa-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #FF6B35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #pwa-splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .splash-logo span {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .splash-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .splash-dot-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 40px;
+    }
+
+    .splash-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      animation: splash-bounce 1.2s ease-in-out infinite;
+    }
+
+    .splash-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .splash-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes splash-bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.7);
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      40% {
+        transform: scale(1.2);
+        background: #fff;
+      }
+    }
+
+    /* ─── Install Banner ─── */
+    #install-banner {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 14px 20px 20px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+      z-index: 8888;
+      display: none;
+      border-radius: 20px 20px 0 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #install-banner.visible {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateX(-50%) translateY(100%);
+      }
+
+      to {
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    .install-banner-inner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .install-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .install-icon img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .install-text {
+      flex: 1;
+    }
+
+    .install-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1A1A1A;
+    }
+
+    .install-sub {
+      font-size: 12px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .install-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .install-btn {
+      flex: 1;
+      background: #FF6B35;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .install-dismiss {
+      background: #F7F6F4;
+      color: #666;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ─── Offline Toast ─── */
+    #offline-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1A1A1A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 9000;
+      display: none;
+      white-space: nowrap;
+    }
+
+    #offline-toast.show {
+      display: block;
+      animation: fadeInDown 0.3s ease;
+    }
+
+    #online-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16A34A;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 9000;
+      display: none;
+      white-space: nowrap;
+    }
+
+    #online-toast.show {
+      display: block;
+      animation: fadeInDown 0.3s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    }
+
+    /* ─── iOS Install Hint ─── */
+    #ios-hint {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1A1A1A;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      z-index: 8888;
+      text-align: center;
+      max-width: 280px;
+      display: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    #ios-hint.show {
+      display: block;
+      animation: fadeInDown 0.4s ease;
+    }
+
+    #ios-hint::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 8px solid transparent;
+      border-bottom: none;
+      border-top-color: #1A1A1A;
+    }
+
+    .ios-hint-close {
+      float: right;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 12px;
+      line-height: 1;
+    }
+
+    /* ─── App Styles (original) ─── */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --brand: #FF6B35;
+      --brand-light: #FFF0EB;
+      --brand-dark: #CC4E1A;
+      --green: #16A34A;
+      --green-light: #DCFCE7;
+      --blue: #2563EB;
+      --blue-light: #EFF6FF;
+      --purple: #7C3AED;
+      --purple-light: #EDE9FE;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --red: #DC2626;
+      --red-light: #FEE2E2;
+      --text: #1A1A1A;
+      --text2: #666;
+      --text3: #999;
+      --bg: #F7F6F4;
+      --card: #fff;
+      --border: rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --font: 'Poppins', sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      padding-top: var(--safe-top);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .screen.active {
+      display: flex
+    }
+
+    .scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: calc(80px + var(--safe-bottom))
+    }
+
+    .scroll-body::-webkit-scrollbar {
+      width: 0
+    }
+
+    .top-bar {
+      background: var(--card);
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--brand)
+    }
+
+    .logo span {
+      color: var(--text)
+    }
+
+    .avatar-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      cursor: pointer;
+      border: 2px solid var(--brand)
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--text2)
+    }
+
+    .mod-tabs {
+      display: flex;
+      background: var(--card);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 16px
+    }
+
+    .mod-tab {
+      flex: 1;
+      padding: 11px 0;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text3);
+      border-bottom: 2px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.4px
+    }
+
+    .mod-tab.active {
+      color: var(--brand);
+      border-color: var(--brand)
+    }
+
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      width: 100%;
+      background: var(--card);
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: calc(62px + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      z-index: 20
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 8px 10px;
+      color: var(--text3);
+      font-size: 10px;
+      font-weight: 600
+    }
+
+    .nav-item i {
+      font-size: 22px
+    }
+
+    .nav-item.active {
+      color: var(--brand)
+    }
+
+    .section-title {
+      padding: 14px 20px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .search-bar {
+      margin: 14px 20px;
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      cursor: pointer
+    }
+
+    .search-bar i {
+      font-size: 18px;
+      color: var(--text3)
+    }
+
+    .search-bar span {
+      font-size: 14px;
+      color: var(--text3)
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      padding: 0 20px 14px
+    }
+
+    .svc-card {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      border: 0.5px solid var(--border);
+      padding: 11px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.15s
+    }
+
+    .svc-card:hover {
+      border-color: var(--brand)
+    }
+
+    .svc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px
+    }
+
+    .svc-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text2);
+      text-align: center;
+      line-height: 1.2
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark)
+    }
+
+    .btn-sec {
+      background: var(--bg);
+      color: var(--text);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px
+    }
+
+    .form-group {
+      padding: 0 20px 13px
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 5px;
+      display: block
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--text);
+      outline: none
+    }
+
+    .form-input:focus {
+      border-color: var(--brand)
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--text);
+      outline: none;
+      resize: none;
+      height: 68px
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 20px 4px
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      padding: 13px
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 2px
+    }
+
+    .stat-chg {
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 5px
+    }
+
+    .up {
+      color: var(--green)
+    }
+
+    .dn {
+      color: var(--red)
+    }
+
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      display: inline-block
+    }
+
+    .pill-green {
+      background: var(--green-light);
+      color: #14532D
+    }
+
+    .pill-amber {
+      background: var(--amber-light);
+      color: #78350F
+    }
+
+    .pill-red {
+      background: var(--red-light);
+      color: #7F1D1D
+    }
+
+    .pill-blue {
+      background: var(--blue-light);
+      color: #1E3A5F
+    }
+
+    .pill-brand {
+      background: var(--brand-light);
+      color: #7C2D12
+    }
+
+    .pill-purple {
+      background: var(--purple-light);
+      color: #3B0764
+    }
+
+    .card-row {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      padding: 13px 16px;
+      margin: 0 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer
+    }
+
+    .card-row:hover {
+      border-color: var(--brand)
+    }
+
+    .av {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .av-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0
+    }
+
+    .row-info {
+      flex: 1
+    }
+
+    .row-name {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .row-meta {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 2px
+    }
+
+    .stars {
+      color: #F59E0B;
+      font-size: 11px
+    }
+
+    .trust-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 4px
+    }
+
+    .trust-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #F0FDF4;
+      color: #14532D;
+      border: 0.5px solid #86EFAC
+    }
+
+    .earnings-card {
+      background: var(--brand);
+      border-radius: var(--radius);
+      margin: 14px 20px;
+      padding: 18px;
+      color: #fff
+    }
+
+    .earn-lbl {
+      font-size: 12px;
+      opacity: 0.85
+    }
+
+    .earn-val {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 3px 0
+    }
+
+    .earn-sub {
+      font-size: 11px;
+      opacity: 0.75
+    }
+
+    .job-req {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 2px solid var(--brand);
+      padding: 14px;
+      margin: 0 20px 12px;
+      position: relative
+    }
+
+    .new-badge {
+      position: absolute;
+      top: -10px;
+      left: 14px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.5px
+    }
+
+    .jrow {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 3px 0;
+      font-size: 12px
+    }
+
+    .jrow i {
+      font-size: 14px;
+      color: var(--text3);
+      width: 16px
+    }
+
+    .jbtns {
+      display: flex;
+      gap: 8px;
+      margin-top: 11px
+    }
+
+    .acc-btn {
+      flex: 1;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px
+    }
+
+    .dec-btn {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text2);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      padding: 13px 16px;
+      margin: 0 20px 11px
+    }
+
+    .tsw {
+      width: 50px;
+      height: 26px;
+      border-radius: 13px;
+      background: var(--green);
+      cursor: pointer;
+      position: relative;
+      border: none;
+      flex-shrink: 0;
+      transition: background 0.3s
+    }
+
+    .tsw.off {
+      background: #D1D5DB
+    }
+
+    .tsw::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 27px;
+      transition: left 0.25s
+    }
+
+    .tsw.off::after {
+      left: 3px
+    }
+
+    .bar-chart {
+      padding: 0 20px
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 9px
+    }
+
+    .bar-lbl {
+      font-size: 11px;
+      color: var(--text2);
+      width: 68px;
+      flex-shrink: 0
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 9px;
+      background: var(--bg);
+      border-radius: 5px;
+      overflow: hidden
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: var(--brand)
+    }
+
+    .bar-val {
+      font-size: 11px;
+      font-weight: 600;
+      width: 28px;
+      text-align: right
+    }
+
+    .pulse-ring {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      animation: pulse 1.8s ease-in-out infinite
+    }
+
+    .pulse-ring::before,
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--brand);
+      opacity: 0;
+      animation: ripple 1.8s ease-out infinite
+    }
+
+    .pulse-ring::after {
+      animation-delay: 0.6s
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.05)
+      }
+    }
+
+    @keyframes ripple {
+      0% {
+        transform: scale(1);
+        opacity: 0.6
+      }
+
+      100% {
+        transform: scale(2);
+        opacity: 0
+      }
+    }
+
+    .pulse-ring i {
+      font-size: 36px;
+      color: var(--brand)
+    }
+
+    .searching-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      padding: 40px 20px;
+      text-align: center
+    }
+
+    .assigned-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      padding: 18px;
+      margin: 0 20px;
+      text-align: center
+    }
+
+    .ass-av {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 auto 10px;
+      border: 3px solid var(--brand)
+    }
+
+    .eta-pill {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 14px
+    }
+
+    .act-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center
+    }
+
+    .act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text2)
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0.5px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px
+    }
+
+    .icon-btn.g {
+      background: var(--green-light);
+      color: var(--green);
+      border-color: var(--green)
+    }
+
+    .icon-btn.w {
+      background: #DCFCE7;
+      color: var(--green);
+      border-color: var(--green)
+    }
+
+    .icon-btn.r {
+      background: var(--red-light);
+      color: var(--red);
+      border-color: var(--red)
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      padding: 0 20px 13px
+    }
+
+    .time-chip {
+      padding: 9px 4px;
+      border-radius: var(--radius-sm);
+      border: 0.5px solid var(--border);
+      background: var(--card);
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text)
+    }
+
+    .time-chip.sel {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 700
+    }
+
+    .info-banner {
+      background: var(--blue-light);
+      color: #1E3A5F;
+      margin: 0 20px 13px;
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .warn-banner {
+      background: var(--amber-light);
+      color: #78350F;
+      margin: 0 20px 13px;
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .map-ph {
+      margin: 0 20px;
+      border-radius: var(--radius);
+      background: #E8F4F0;
+      height: 130px;
+      position: relative;
+      overflow: hidden;
+      border: 0.5px solid var(--border)
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 80, 40, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 80, 40, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px
+    }
+
+    .map-road-h {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      height: 7px;
+      left: 0;
+      right: 0
+    }
+
+    .map-road-v {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      width: 7px;
+      top: 0;
+      bottom: 0
+    }
+
+    .map-pin {
+      position: absolute;
+      font-size: 22px;
+      transform: translate(-50%, -100%)
+    }
+
+    .cab-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      padding: 14px 16px;
+      margin: 0 20px 10px;
+      cursor: pointer;
+      transition: border-color 0.2s
+    }
+
+    .cab-card:hover {
+      border-color: var(--brand)
+    }
+
+    .cab-card.selected {
+      border: 2px solid var(--brand);
+      background: var(--brand-light)
+    }
+
+    .cab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px
+    }
+
+    .cab-name {
+      font-size: 15px;
+      font-weight: 700
+    }
+
+    .cab-rate {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand)
+    }
+
+    .cab-details {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .cab-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text2);
+      border: 0.5px solid var(--border)
+    }
+
+    .cab-driver-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--border)
+    }
+
+    .driver-av-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--brand-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand)
+    }
+
+    .sos-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: calc(100% - 40px);
+      margin: 0 20px 16px;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      animation: sos-pulse 2s ease-in-out infinite
+    }
+
+    @keyframes sos-pulse {
+
+      0%,
+      100% {
+        background: var(--red)
+      }
+
+      50% {
+        background: #B91C1C
+      }
+    }
+
+    .sub-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 0.5px solid var(--border);
+      padding: 13px 16px;
+      margin: 0 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .sub-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0
+    }
+
+    .sub-toggle {
+      width: 44px;
+      height: 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      border: none;
+      flex-shrink: 0;
+      transition: background 0.3s;
+      background: var(--green)
+    }
+
+    .sub-toggle.off {
+      background: #D1D5DB
+    }
+
+    .sub-toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 23px;
+      transition: left 0.25s
+    }
+
+    .sub-toggle.off::after {
+      left: 3px
+    }
+
+    .ref-card {
+      background: var(--brand);
+      border-radius: var(--radius);
+      margin: 0 20px 14px;
+      padding: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .ref-icon {
+      font-size: 36px;
+      flex-shrink: 0
+    }
+
+    .ref-code {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-top: 8px;
+      display: inline-block
+    }
+
+    .fest-banner {
+      background: #FEF3C7;
+      border: 0.5px solid #FCD34D;
+      margin: 0 20px 14px;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .fest-banner i {
+      font-size: 20px;
+      color: #92400E
+    }
+
+    .fest-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: #78350F
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      padding: 0 20px 12px;
+      overflow-x: auto
+    }
+
+    .filter-row::-webkit-scrollbar {
+      height: 0
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 0.5px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0
+    }
+
+    .filter-chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .ph20 {
+      padding: 0 20px
+    }
+
+    .pb16 {
+      padding-bottom: 16px
+    }
+
+    .mt12 {
+      margin-top: 12px
+    }
+
+    .mt16 {
+      margin-top: 16px
+    }
+
+    .steps-row {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      margin-bottom: 16px;
+      gap: 3px
+    }
+
+    .step-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text3);
+      flex-shrink: 0;
+      transition: all 0.3s
+    }
+
+    .step-dot.done {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff
+    }
+
+    .step-dot.active {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand)
+    }
+
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border)
+    }
+
+    .step-line.done {
+      background: var(--brand)
+    }
+
+    .approve-btn {
+      background: var(--green-light);
+      color: #14532D;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font)
+    }
+
+    .reject-btn {
+      background: var(--red-light);
+      color: #7F1D1D;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font)
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── PWA Splash Screen ─── -->
+  <div id="pwa-splash">
+    <div class="splash-logo">Local<span>Link</span></div>
+    <div class="splash-tag">🏘️ Banaganapalli's Local Services App</div>
+    <div class="splash-dot-row">
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+      <div class="splash-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── Offline Toast ─── -->
+  <div id="offline-toast">📡 You're offline — some features may be limited</div>
+  <div id="online-toast">✓ You're back online!</div>
+
+  <!-- ─── Install Banner (Android/Chrome) ─── -->
+  <div id="install-banner">
+    <div class="install-banner-inner">
+      <div class="install-icon"><img src="icons/icon-192.png" alt="LocalLink icon"></div>
+      <div class="install-text">
+        <div class="install-title">Add LocalLink to Home Screen</div>
+        <div class="install-sub">Works offline · No app store needed</div>
+      </div>
+    </div>
+    <div class="install-actions">
+      <button class="install-btn" id="install-accept-btn">📲 Install App</button>
+      <button class="install-dismiss" id="install-dismiss-btn">Not now</button>
+    </div>
+  </div>
+
+  <!-- ─── iOS Install Hint ─── -->
+  <div id="ios-hint">
+    <button class="ios-hint-close" id="ios-hint-close">✕</button>
+    To install: tap <strong>Share ↑</strong> then <strong>"Add to Home Screen"</strong>
+  </div>
+
+  <!-- ════════════════════ MAIN APP ════════════════════ -->
+  <div class="app" id="app">
+    <div class="mod-tabs">
+      <div class="mod-tab active" onclick="switchMod('customer')">👤 Customer</div>
+      <div class="mod-tab" onclick="switchMod('provider')">🔧 Provider</div>
+      <div class="mod-tab" onclick="switchMod('admin')">⚙️ Admin</div>
+    </div>
+
+    <!-- CUSTOMER HOME -->
+    <div class="screen active" id="sc-home">
+      <div class="top-bar">
+        <div>
+          <div class="logo">Local<span>Link</span></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="font-size:20px;cursor:pointer" onclick="goTo('sc-sos')" title="SOS">🆘</div>
+          <div class="avatar-sm" onclick="goTo('sc-profile')">RK</div>
+        </div>
+      </div>
+      <div class="scroll-body">
+        <div style="padding:16px 20px 0;display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-size:20px;font-weight:700">Hello, Rafi! 👋</div>
+            <div style="font-size:13px;color:var(--text2)">Banaganapalli · 9:42 AM</div>
+          </div>
+          <div
+            style="background:var(--green-light);color:#14532D;font-size:10px;font-weight:700;padding:5px 9px;border-radius:20px">
+            ✓ 34 Verified Providers</div>
+        </div>
+        <div class="search-bar" onclick="goTo('sc-search')">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <span>What service do you need?</span>
+        </div>
+        <div class="fest-banner">
+          <i class="ti ti-calendar-event" aria-hidden="true"></i>
+          <div class="fest-text">Ugadi festival · Slightly higher demand today · Prices transparent &amp; fixed</div>
+        </div>
+        <div class="section-title">Browse Services</div>
+        <div class="service-grid">
+          <div class="svc-card" onclick="goTo('sc-auto')">
+            <div class="svc-icon" style="background:#FFF0EB">🛺</div>
+            <div class="svc-label">Book Auto</div>
+          </div>
+          <div class="svc-card" onclick="goTo('sc-cabs')">
+            <div class="svc-icon" style="background:#EFF6FF">🚗</div>
+            <div class="svc-label">Cab / Car</div>
+          </div>
+          <div class="svc-card" onclick="startHS('Electrician','⚡')">
+            <div class="svc-icon" style="background:#FFFBEB">⚡</div>
+            <div class="svc-label">Electrician</div>
+          </div>
+          <div class="svc-card" onclick="startHS('Plumber','🔧')">
+            <div class="svc-icon" style="background:#EFF6FF">🔧</div>
+            <div class="svc-label">Plumber</div>
+          </div>
+          <div class="svc-card" onclick="startHS('Carpenter','🪚')">
+            <div class="svc-icon" style="background:#F0FDF4">🪚</div>
+            <div class="svc-label">Carpenter</div>
+          </div>
+          <div class="svc-card" onclick="startHS('AC Repair','❄️')">
+            <div class="svc-icon" style="background:#EFF6FF">❄️</div>
+            <div class="svc-label">AC Repair</div>
+          </div>
+          <div class="svc-card" onclick="startHS('Water Delivery','💧')">
+            <div class="svc-icon" style="background:#EFF6FF">💧</div>
+            <div class="svc-label">Water Can</div>
+          </div>
+          <div class="svc-card" onclick="goTo('sc-subs')">
+            <div class="svc-icon" style="background:var(--purple-light)">🔁</div>
+            <div class="svc-label">Subscribe</div>
+          </div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-icon">🎁</div>
+          <div>
+            <div style="font-size:13px;font-weight:700">Refer neighbours, earn ₹20 each!</div>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px">Share your code with anyone in Banaganapalli</div>
+            <div class="ref-code">Rafi20</div>
+          </div>
+        </div>
+        <div class="section-title">Nearby Verified Providers</div>
+        <div class="card-row" onclick="goTo('sc-auto')">
+          <div class="av" style="background:#FFF0EB;color:var(--brand)">🛺</div>
+          <div class="row-info">
+            <div class="row-name">Suresh Kumar</div>
+            <div class="row-meta">Auto Driver · 0.4 km away</div>
+            <div><span class="stars">★★★★★</span> <span style="font-size:11px;color:var(--text2)">4.9 (230 rides)</span>
+            </div>
+            <div class="trust-badges"><span class="trust-badge">✓ ID Verified</span><span class="trust-badge">★ 200+
+                Jobs</span></div>
+          </div>
+          <div class="pill pill-green">Online</div>
+        </div>
+        <div class="card-row">
+          <div class="av" style="background:#FFFBEB;color:#B45309">⚡</div>
+          <div class="row-info">
+            <div class="row-name">Raju Electricals</div>
+            <div class="row-meta">Electrician · 0.9 km</div>
+            <div><span class="stars">★★★★☆</span> <span style="font-size:11px;color:var(--text2)">4.7 (112 jobs)</span>
+            </div>
+            <div class="trust-badges"><span class="trust-badge">✓ ID Verified</span><span class="trust-badge">🔵 Police
+                Check</span><span class="trust-badge">★ 100+ Jobs</span></div>
+          </div>
+          <div class="pill pill-green">Online</div>
+        </div>
+        <div class="card-row" onclick="goTo('sc-cabs')">
+          <div class="av" style="background:#EFF6FF;color:var(--blue)">🚗</div>
+          <div class="row-info">
+            <div class="row-name">Cars Point Kurnool Rd</div>
+            <div class="row-meta">6 cars available · from ₹12/km</div>
+            <div class="trust-badges"><span class="trust-badge">✓ 6 Cabs Ready</span><span class="trust-badge">AC
+                Available</span></div>
+          </div>
+          <div class="pill pill-blue">View</div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item active"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
+        <div class="nav-item" onclick="goTo('sc-bookings')"><i class="ti ti-calendar"
+            aria-hidden="true"></i><span>Bookings</span></div>
+        <div class="nav-item" onclick="goTo('sc-subs')"><i class="ti ti-refresh"
+            aria-hidden="true"></i><span>Subscribe</span></div>
+        <div class="nav-item" onclick="goTo('sc-profile')"><i class="ti ti-user"
+            aria-hidden="true"></i><span>Profile</span></div>
+      </nav>
+    </div>
+
+    <!-- CABS -->
+    <div class="screen" id="sc-cabs">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700">🚗 Cars Point · Book a Cab</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body">
+        <div class="form-group" style="padding-top:14px"><label class="form-label">📍 Pickup</label><input
+            class="form-input" value="Banaganapalli Bus Stand"></div>
+        <div class="form-group"><label class="form-label">🎯 Drop</label><input class="form-input" id="cab-drop"
+            value="Kurnool Railway Station" oninput="updateFare()"></div>
+        <div class="map-ph">
+          <div class="map-grid"></div>
+          <div class="map-road-h" style="top:42%"></div>
+          <div class="map-road-h" style="top:68%"></div>
+          <div class="map-road-v" style="left:32%"></div>
+          <div class="map-road-v" style="left:65%"></div>
+          <div class="map-pin" style="left:32%;top:42%">📍</div>
+          <div class="map-pin" style="left:65%;top:68%">🎯</div>
+          <div
+            style="position:absolute;bottom:8px;right:10px;background:rgba(255,255,255,0.9);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;color:var(--text2)">
+            ~28 km · 40 min</div>
+        </div>
+        <div class="filter-row" style="margin-top:12px">
+          <div class="filter-chip active" onclick="filterCabs('all',this)">All Cars</div>
+          <div class="filter-chip" onclick="filterCabs('ac',this)">AC</div>
+          <div class="filter-chip" onclick="filterCabs('suv',this)">SUV / 7-Seater</div>
+          <div class="filter-chip" onclick="filterCabs('mini',this)">Mini / Hatchback</div>
+          <div class="filter-chip" onclick="filterCabs('sedan',this)">Sedan</div>
+        </div>
+        <div style="padding:0 20px 8px;font-size:13px;font-weight:600;color:var(--text2)">6 cars available at Cars Point
+        </div>
+        <div id="cabs-list">
+          <div class="cab-card" data-type="sedan ac"
+            onclick="selectCab(this,'Venkat Travels','Swift Dzire (White)','VK','WB16','sedan')">
+            <div class="cab-header">
+              <div>
+                <div class="cab-name">Swift Dzire</div>
+                <div style="font-size:11px;color:var(--text2)">Sedan · White · WB 16 AB 2345</div>
+              </div>
+              <div style="text-align:right">
+                <div class="cab-rate">₹14/km</div>
+                <div id="fare-VK" style="font-size:11px;color:var(--text2)">Est. ₹392</div>
+              </div>
+            </div>
+            <div class="cab-details">
+              <div class="cab-chip">🌬️ AC</div>
+              <div class="cab-chip">👤 4 seats</div>
+              <div class="cab-chip">🧳 Boot space</div>
+              <div class="cab-chip">⭐ 4.8</div>
+            </div>
+            <div class="cab-driver-row">
+              <div class="driver-av-sm">VK</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Venkateswara Rao</div>
+                <div style="font-size:10px;color:var(--text2)">8 yrs exp · 340 rides</div>
+              </div>
+              <div class="trust-badges"><span class="trust-badge">✓ ID</span><span class="trust-badge">🔵 Police</span>
+              </div>
+            </div>
+          </div>
+          <div class="cab-card" data-type="mini"
+            onclick="selectCab(this,'Ramesh Cabs','Alto (Red)','RM','AP09','mini')">
+            <div class="cab-header">
+              <div>
+                <div class="cab-name">Maruti Alto</div>
+                <div style="font-size:11px;color:var(--text2)">Mini · Red · AP 09 CD 7890</div>
+              </div>
+              <div style="text-align:right">
+                <div class="cab-rate">₹12/km</div>
+                <div id="fare-RM" style="font-size:11px;color:var(--text2)">Est. ₹336</div>
+              </div>
+            </div>
+            <div class="cab-details">
+              <div class="cab-chip">🌡️ Non-AC</div>
+              <div class="cab-chip">👤 4 seats</div>
+              <div class="cab-chip">💰 Budget</div>
+              <div class="cab-chip">⭐ 4.5</div>
+            </div>
+            <div class="cab-driver-row">
+              <div class="driver-av-sm" style="background:var(--green-light);color:var(--green)">RM</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Ramesh Kumar</div>
+                <div style="font-size:10px;color:var(--text2)">5 yrs exp · 198 rides</div>
+              </div>
+              <div class="trust-badges"><span class="trust-badge">✓ ID</span></div>
+            </div>
+          </div>
+          <div class="cab-card" data-type="suv ac"
+            onclick="selectCab(this,'Srinivas Tours','Ertiga (Silver)','SR','TS35','suv')">
+            <div class="cab-header">
+              <div>
+                <div class="cab-name">Maruti Ertiga</div>
+                <div style="font-size:11px;color:var(--text2)">SUV · Silver · TS 35 EF 4321</div>
+              </div>
+              <div style="text-align:right">
+                <div class="cab-rate">₹16/km</div>
+                <div id="fare-SR" style="font-size:11px;color:var(--text2)">Est. ₹448</div>
+              </div>
+            </div>
+            <div class="cab-details">
+              <div class="cab-chip">🌬️ AC</div>
+              <div class="cab-chip">👥 7 seats</div>
+              <div class="cab-chip">🧳 Large boot</div>
+              <div class="cab-chip">⭐ 4.9</div>
+            </div>
+            <div class="cab-driver-row">
+              <div class="driver-av-sm" style="background:var(--purple-light);color:var(--purple)">SR</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Srinivas Reddy</div>
+                <div style="font-size:10px;color:var(--text2)">12 yrs exp · 620 rides</div>
+              </div>
+              <div class="trust-badges"><span class="trust-badge">✓ ID</span><span class="trust-badge">🔵
+                  Police</span><span class="trust-badge">★ 500+</span></div>
+            </div>
+          </div>
+          <div class="cab-card" data-type="sedan ac"
+            onclick="selectCab(this,'Naidu Cars','Honda Amaze (Grey)','ND','AP12','sedan')">
+            <div class="cab-header">
+              <div>
+                <div class="cab-name">Honda Amaze</div>
+                <div style="font-size:11px;color:var(--text2)">Sedan · Grey · AP 12 GH 5678</div>
+              </div>
+              <div style="text-align:right">
+                <div class="cab-rate">₹15/km</div>
+                <div id="fare-ND" style="font-size:11px;color:var(--text2)">Est. ₹420</div>
+              </div>
+            </div>
+            <div class="cab-details">
+              <div class="cab-chip">🌬️ AC</div>
+              <div class="cab-chip">👤 4 seats</div>
+              <div class="cab-chip">🎵 Music</div>
+              <div class="cab-chip">⭐ 4.7</div>
+            </div>
+            <div class="cab-driver-row">
+              <div class="driver-av-sm" style="background:var(--amber-light);color:var(--amber)">ND</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Nagarjuna Naidu</div>
+                <div style="font-size:10px;color:var(--text2)">6 yrs exp · 280 rides</div>
+              </div>
+              <div class="trust-badges"><span class="trust-badge">✓ ID</span><span class="trust-badge">🔵 Police</span>
+              </div>
+            </div>
+          </div>
+          <div class="cab-card" data-type="mini"
+            onclick="selectCab(this,'Prasad Travels','WagonR (Blue)','PR','TS22','mini')">
+            <div class="cab-header">
+              <div>
+                <div class="cab-name">Maruti WagonR</div>
+                <div style="font-size:11px;color:var(--text2)">Mini · Blue · TS 22 JK 9012</div>
+              </div>
+              <div style="text-align:right">
+                <div class="cab-rate">₹12/km</div>
+                <div id="fare-PR" style="font-size:11px;color:var(--text2)">Est. ₹336</div>
+              </div>
+            </div>
+            <div class="cab-details">
+              <div class="cab-chip">🌡️ Non-AC</div>
+              <div class="cab-chip">👤 4 seats</div>
+              <div class="cab-chip">💰 Budget</div>
+              <div class="cab-chip">⭐ 4.4</div>
+            </div>
+            <div class="cab-driver-row">
+              <div class="driver-av-sm" style="background:var(--green-light);color:var(--green)">PR</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Prasad Rao</div>
+                <div style="font-size:10px;color:var(--text2)">4 yrs exp · 150 rides</div>
+              </div>
+              <div class="trust-badges"><span class="trust-badge">✓ ID</span></div>
+            </div>
+          </div>
+          <div class="cab-card" data-type="suv ac"
+            onclick="selectCab(this,'Balaji Tours','Innova (White)','BJ','AP07','suv')">
+            <div class="cab-header">
+              <div>
+                <div class="cab-name">Toyota Innova</div>
+                <div style="font-size:11px;color:var(--text2)">SUV · White · AP 07 LM 3456</div>
+              </div>
+              <div style="text-align:right">
+                <div class="cab-rate">₹20/km</div>
+                <div id="fare-BJ" style="font-size:11px;color:var(--text2)">Est. ₹560</div>
+              </div>
+            </div>
+            <div class="cab-details">
+              <div class="cab-chip">🌬️ AC</div>
+              <div class="cab-chip">👥 8 seats</div>
+              <div class="cab-chip">🏆 Premium</div>
+              <div class="cab-chip">⭐ 5.0</div>
+            </div>
+            <div class="cab-driver-row">
+              <div class="driver-av-sm" style="background:var(--brand-light);color:var(--brand)">BJ</div>
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:600">Balaji Raju</div>
+                <div style="font-size:10px;color:var(--text2)">15 yrs exp · 1,200 rides</div>
+              </div>
+              <div class="trust-badges"><span class="trust-badge">✓ ID</span><span class="trust-badge">🔵
+                  Police</span><span class="trust-badge">★ 1000+</span></div>
+            </div>
+          </div>
+        </div>
+        <div id="cab-confirm-section" class="hidden ph20 pb16" style="margin-top:4px">
+          <div id="cab-selected-summary"
+            style="background:var(--brand-light);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:12px;font-size:13px;color:#7C2D12;font-weight:500">
+          </div>
+          <button class="btn-primary" onclick="bookCab()"><i class="ti ti-car" aria-hidden="true"></i> Confirm &amp;
+            Book This Cab</button>
+        </div>
+        <div id="cab-searching" class="hidden">
+          <div class="searching-screen">
+            <div class="pulse-ring"><i class="ti ti-car" aria-hidden="true"></i></div>
+            <div style="font-size:15px;font-weight:700">Notifying Driver...</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:4px" id="cab-notify-msg">Confirming with driver
+            </div>
+          </div>
+        </div>
+        <div id="cab-assigned" class="hidden" style="padding-top:14px">
+          <div class="info-banner"><i class="ti ti-check" aria-hidden="true"></i> Ride confirmed! Driver is on the way.
+          </div>
+          <div class="assigned-card">
+            <div class="ass-av" style="background:#EFF6FF;color:var(--blue)" id="cab-av-icon">🚗</div>
+            <div style="font-size:17px;font-weight:700" id="cab-driver-nm">Venkateswara Rao</div>
+            <div style="font-size:12px;color:var(--text2);margin:4px 0 6px" id="cab-car-det">Swift Dzire · WB 16 AB 2345
+            </div>
+            <div class="stars" style="margin-bottom:8px">★★★★★ 4.8</div>
+            <div class="eta-pill">🕐 Reaching in 6 minutes</div>
+            <div class="act-row">
+              <div class="act-btn">
+                <div class="icon-btn g"><i class="ti ti-phone" aria-hidden="true"></i></div><span>Call</span>
+              </div>
+              <div class="act-btn">
+                <div class="icon-btn w"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+                <span>WhatsApp</span>
+              </div>
+              <div class="act-btn" onclick="goTo('sc-home')">
+                <div class="icon-btn r"><i class="ti ti-x" aria-hidden="true"></i></div><span>Cancel</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin:12px 20px 0">
+            <div
+              style="background:var(--card);border-radius:var(--radius);border:0.5px solid var(--border);padding:13px">
+              <div style="font-size:12px;font-weight:700;margin-bottom:8px">Fare Breakdown</div>
+              <div class="jrow"><i class="ti ti-route" aria-hidden="true"></i> <span>28 km × <span
+                    id="fare-rate-disp">₹14/km</span></span><span style="margin-left:auto;font-weight:600"
+                  id="base-fare-disp">₹392</span></div>
+              <div class="jrow"><i class="ti ti-shield" aria-hidden="true"></i> <span>LocalLink safety fee</span><span
+                  style="margin-left:auto;font-weight:600">₹10</span></div>
+              <div
+                style="border-top:0.5px solid var(--border);padding-top:8px;margin-top:8px;display:flex;justify-content:space-between;font-weight:700;font-size:14px">
+                <span>Total</span><span id="total-fare-disp">₹402</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTO BOOKING -->
+    <div class="screen" id="sc-auto">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700">Book Auto 🛺</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body">
+        <div class="steps-row" style="margin-top:14px">
+          <div class="step-dot active" id="as1">1</div>
+          <div class="step-line" id="al1"></div>
+          <div class="step-dot" id="as2">2</div>
+          <div class="step-line" id="al2"></div>
+          <div class="step-dot" id="as3">3</div>
+        </div>
+        <div id="auto-form">
+          <div class="form-group"><label class="form-label">📍 Pickup</label><input class="form-input"
+              value="Banaganapalli Bus Stand"></div>
+          <div class="form-group"><label class="form-label">🎯 Destination</label><input class="form-input"
+              value="Kurnool Main Road"></div>
+          <div class="map-ph">
+            <div class="map-grid"></div>
+            <div class="map-road-h" style="top:45%"></div>
+            <div class="map-road-v" style="left:30%"></div>
+            <div class="map-pin" style="left:30%;top:45%">📍</div>
+            <div class="map-pin" style="left:65%;top:70%">🎯</div>
+            <div
+              style="position:absolute;bottom:8px;right:10px;background:rgba(255,255,255,0.9);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;color:var(--text2)">
+              Est. ₹45–60 · 3 km</div>
+          </div>
+          <div class="form-group" style="margin-top:12px"><label class="form-label">📝 Notes</label><textarea
+              class="form-textarea" placeholder="Luggage, special request..."></textarea></div>
+          <div class="ph20 pb16"><button class="btn-primary" onclick="autoSearch()"><i class="ti ti-search"
+                aria-hidden="true"></i> Find Auto</button></div>
+        </div>
+        <div id="auto-srch" class="hidden">
+          <div class="searching-screen">
+            <div class="pulse-ring"><i class="ti ti-steering-wheel" aria-hidden="true"></i></div>
+            <div style="font-size:15px;font-weight:700">Finding Nearby Autos...</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:4px">Notifying 5 drivers near you</div>
+          </div>
+        </div>
+        <div id="auto-done" class="hidden" style="padding-top:14px">
+          <div class="info-banner"><i class="ti ti-check" aria-hidden="true"></i> Auto driver assigned!</div>
+          <div class="assigned-card">
+            <div class="ass-av" style="background:#FFF0EB;color:var(--brand)">🛺</div>
+            <div style="font-size:17px;font-weight:700">Suresh Kumar</div>
+            <div style="font-size:12px;color:var(--text2);margin:3px 0 5px">TS 35 AX 4567 · Yellow Auto</div>
+            <div class="stars" style="margin-bottom:6px">★★★★★ 4.9</div>
+            <div class="trust-badges" style="justify-content:center;margin-bottom:10px"><span class="trust-badge">✓ ID
+                Verified</span><span class="trust-badge">🔵 Police Check</span><span class="trust-badge">★ 200+
+                Rides</span></div>
+            <div class="eta-pill">🕐 Arriving in 4 minutes</div>
+            <div class="act-row">
+              <div class="act-btn">
+                <div class="icon-btn g"><i class="ti ti-phone" aria-hidden="true"></i></div><span>Call</span>
+              </div>
+              <div class="act-btn">
+                <div class="icon-btn w"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+                <span>WhatsApp</span>
+              </div>
+              <div class="act-btn" onclick="goTo('sc-home')">
+                <div class="icon-btn r"><i class="ti ti-x" aria-hidden="true"></i></div><span>Cancel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME SERVICE -->
+    <div class="screen" id="sc-hs">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700" id="hs-title">Book Service</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body">
+        <div class="steps-row" style="margin-top:14px">
+          <div class="step-dot active">1</div>
+          <div class="step-line"></div>
+          <div class="step-dot">2</div>
+          <div class="step-line"></div>
+          <div class="step-dot">3</div>
+          <div class="step-line"></div>
+          <div class="step-dot">4</div>
+        </div>
+        <div id="hs-form">
+          <div class="form-group"><label class="form-label">🔍 Describe Issue</label><textarea class="form-textarea"
+              placeholder="e.g. Power not coming in 3 rooms..."></textarea></div>
+          <div style="padding:0 20px 8px;font-size:12px;font-weight:700;color:var(--text2)">🕐 Preferred Time</div>
+          <div class="time-grid">
+            <div class="time-chip sel" onclick="selTime(this)">Today 10–12 AM</div>
+            <div class="time-chip" onclick="selTime(this)">Today 2–4 PM</div>
+            <div class="time-chip" onclick="selTime(this)">Today 5–7 PM</div>
+            <div class="time-chip" onclick="selTime(this)">Tomorrow Morning</div>
+            <div class="time-chip" onclick="selTime(this)">Tomorrow Evening</div>
+            <div class="time-chip" onclick="selTime(this)">Schedule Later</div>
+          </div>
+          <div class="form-group"><label class="form-label">📍 Your Address</label><input class="form-input"
+              value="12-3, MG Road, Banaganapalli"></div>
+          <div class="ph20 pb16">
+            <div
+              style="background:var(--brand-light);border-radius:var(--radius-sm);padding:9px 13px;margin-bottom:12px;font-size:12px;color:#7C2D12;font-weight:500;display:flex;justify-content:space-between">
+              <span>Visit charge: <strong>₹50</strong></span><span>Service: <strong>as per job</strong></span></div>
+            <button class="btn-primary" onclick="hsSearch()"><i class="ti ti-search" aria-hidden="true"></i> Find
+              Technician</button>
+          </div>
+        </div>
+        <div id="hs-srch" class="hidden">
+          <div class="searching-screen">
+            <div class="pulse-ring"><i class="ti ti-tool" aria-hidden="true"></i></div>
+            <div style="font-size:15px;font-weight:700">Finding Verified Technicians...</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:4px">Checking 8 providers near Banaganapalli</div>
+          </div>
+        </div>
+        <div id="hs-done" class="hidden" style="padding-top:14px">
+          <div class="info-banner"><i class="ti ti-check" aria-hidden="true"></i> Technician assigned and confirmed!
+          </div>
+          <div class="assigned-card">
+            <div class="ass-av" style="background:#FFFBEB;color:#B45309" id="hs-av">⚡</div>
+            <div style="font-size:17px;font-weight:700" id="hs-nm">Raju Electricals</div>
+            <div style="font-size:12px;color:var(--text2);margin:3px 0 5px" id="hs-mt">Electrician · 8 yrs</div>
+            <div class="stars" style="margin-bottom:6px">★★★★☆ 4.7 (112 jobs)</div>
+            <div class="trust-badges" style="justify-content:center;margin-bottom:10px"><span class="trust-badge">✓ ID
+                Verified</span><span class="trust-badge">🔵 Police Check</span></div>
+            <div class="eta-pill">🕐 Arriving in 25–30 minutes</div>
+            <div class="act-row">
+              <div class="act-btn">
+                <div class="icon-btn g"><i class="ti ti-phone" aria-hidden="true"></i></div><span>Call</span>
+              </div>
+              <div class="act-btn">
+                <div class="icon-btn w"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+                <span>WhatsApp</span>
+              </div>
+              <div class="act-btn" onclick="goTo('sc-home')">
+                <div class="icon-btn r"><i class="ti ti-x" aria-hidden="true"></i></div><span>Cancel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOS -->
+    <div class="screen" id="sc-sos">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700">🆘 Emergency SOS</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body" style="padding-top:20px">
+        <div style="text-align:center;padding:0 20px 24px">
+          <div style="font-size:14px;color:var(--text2);line-height:1.6">Tap the button below to instantly share your
+            live location with your 3 trusted contacts via WhatsApp</div>
+        </div>
+        <button class="sos-btn" onclick="triggerSOS()"><i class="ti ti-alert-triangle" aria-hidden="true"></i> SEND SOS
+          — Share My Location Now</button>
+        <div id="sos-sent" class="hidden" style="margin:0 20px">
+          <div
+            style="background:var(--red-light);border-radius:var(--radius);padding:16px;text-align:center;border:1.5px solid var(--red)">
+            <div style="font-size:28px;margin-bottom:8px">🆘</div>
+            <div style="font-size:15px;font-weight:700;color:var(--red)">SOS Sent!</div>
+            <div style="font-size:13px;color:var(--red);margin-top:4px">Location shared with 3 contacts via WhatsApp
+            </div>
+          </div>
+        </div>
+        <div class="section-title" style="margin-top:16px">Your Trusted Contacts</div>
+        <div class="card-row">
+          <div class="av" style="background:var(--green-light);color:var(--green);font-size:16px;font-weight:700">MA
+          </div>
+          <div class="row-info">
+            <div class="row-name">Meena Amma</div>
+            <div class="row-meta">Mother · +91 94400 12345</div>
+          </div>
+          <div class="pill pill-green">Active</div>
+        </div>
+        <div class="card-row">
+          <div class="av" style="background:#EFF6FF;color:var(--blue);font-size:16px;font-weight:700">RB</div>
+          <div class="row-info">
+            <div class="row-name">Rafi Brother</div>
+            <div class="row-meta">Brother · +91 87654 32100</div>
+          </div>
+          <div class="pill pill-green">Active</div>
+        </div>
+        <div class="card-row">
+          <div class="av" style="background:var(--purple-light);color:var(--purple);font-size:16px;font-weight:700">SF
+          </div>
+          <div class="row-info">
+            <div class="row-name">Sunitha Friend</div>
+            <div class="row-meta">Friend · +91 98765 11111</div>
+          </div>
+          <div class="pill pill-green">Active</div>
+        </div>
+        <div class="ph20 pb16 mt12"><button class="btn-sec"><i class="ti ti-plus" aria-hidden="true"></i> Add Trusted
+            Contact</button></div>
+        <div
+          style="background:var(--blue-light);margin:0 20px 20px;border-radius:var(--radius-sm);padding:12px 14px;font-size:12px;color:#1E3A5F">
+          <strong>How SOS works:</strong> Your GPS location is shared as a WhatsApp message to all 3 contacts with a
+          Google Maps link. No internet needed — works via SMS fallback.</div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTIONS -->
+    <div class="screen" id="sc-subs">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700">🔁 Daily Subscriptions</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body" style="padding-top:16px">
+        <div class="info-banner"><i class="ti ti-info-circle" aria-hidden="true"></i> Set once, forget. Your service
+          arrives automatically every day.</div>
+        <div class="section-title">Active Subscriptions</div>
+        <div class="sub-card">
+          <div class="sub-icon" style="background:#EFF6FF">💧</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700">Water Can · Daily</div>
+            <div style="font-size:12px;color:var(--text2)">Every morning 7–8 AM · Balaji Water · ₹20/can</div>
+            <div class="pill pill-green" style="margin-top:4px">Active · Next: Tomorrow 7 AM</div>
+          </div><button class="sub-toggle" id="sub1" onclick="toggleSub('sub1')"
+            aria-label="Toggle water subscription"></button>
+        </div>
+        <div class="sub-card">
+          <div class="sub-icon" style="background:#FFF0EB">🛺</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700">Auto to School · Daily</div>
+            <div style="font-size:12px;color:var(--text2)">Mon–Sat 8:00 AM · Suresh Kumar · ₹30/ride</div>
+            <div class="pill pill-green" style="margin-top:4px">Active · Next: Mon 8 AM</div>
+          </div><button class="sub-toggle" id="sub2" onclick="toggleSub('sub2')"
+            aria-label="Toggle auto subscription"></button>
+        </div>
+        <div class="section-title">Add New Subscription</div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#EFF6FF">💧</div>
+          <div class="row-info">
+            <div class="row-name">Water Can Delivery</div>
+            <div class="row-meta">Daily morning · ₹18–22/can</div>
+          </div>
+          <div class="pill pill-brand">+ Add</div>
+        </div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#FFF0EB">🛺</div>
+          <div class="row-info">
+            <div class="row-name">Daily Auto Ride</div>
+            <div class="row-meta">Any fixed time · ₹25–50</div>
+          </div>
+          <div class="pill pill-brand">+ Add</div>
+        </div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#F0FDF4">🥛</div>
+          <div class="row-info">
+            <div class="row-name">Milk Delivery</div>
+            <div class="row-meta">6 AM daily · local dairy</div>
+          </div>
+          <div class="pill pill-brand">+ Add</div>
+        </div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#F5F3FF">🚗</div>
+          <div class="row-info">
+            <div class="row-name">Office Drop/Pick</div>
+            <div class="row-meta">Fixed schedule cab</div>
+          </div>
+          <div class="pill pill-brand">+ Add</div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="goTo('sc-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goTo('sc-bookings')"><i class="ti ti-calendar"
+            aria-hidden="true"></i><span>Bookings</span></div>
+        <div class="nav-item active"><i class="ti ti-refresh" aria-hidden="true"></i><span>Subscribe</span></div>
+        <div class="nav-item" onclick="goTo('sc-profile')"><i class="ti ti-user"
+            aria-hidden="true"></i><span>Profile</span></div>
+      </nav>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="screen" id="sc-bookings">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700">My Bookings</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body" style="padding-top:14px">
+        <div class="section-title">Active</div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#FFF0EB">🛺</div>
+          <div class="row-info">
+            <div class="row-name">Auto · Suresh Kumar</div>
+            <div class="row-meta">Today 9:40 AM · Bus Stand → Kurnool Rd</div>
+          </div>
+          <div class="pill pill-green">Live</div>
+        </div>
+        <div class="section-title" style="margin-top:6px">Past</div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#EFF6FF">🚗</div>
+          <div class="row-info">
+            <div class="row-name">Cab · Innova · Balaji Raju</div>
+            <div class="row-meta">Yesterday · Kurnool Station · ₹560</div>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#FFFBEB">⚡</div>
+          <div class="row-info">
+            <div class="row-name">Electrician · Raju</div>
+            <div class="row-meta">2 days ago · Fan repair · ₹200</div>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#EFF6FF">💧</div>
+          <div class="row-info">
+            <div class="row-name">Water Can · 2 cans</div>
+            <div class="row-meta">4 days ago · ₹40</div>
+          </div>
+          <div class="pill pill-green">Done</div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="goTo('sc-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span>
+        </div>
+        <div class="nav-item active"><i class="ti ti-calendar" aria-hidden="true"></i><span>Bookings</span></div>
+        <div class="nav-item" onclick="goTo('sc-subs')"><i class="ti ti-refresh"
+            aria-hidden="true"></i><span>Subscribe</span></div>
+        <div class="nav-item" onclick="goTo('sc-profile')"><i class="ti ti-user"
+            aria-hidden="true"></i><span>Profile</span></div>
+      </nav>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="sc-profile">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div>
+        <div style="font-size:15px;font-weight:700">My Profile</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="scroll-body" style="padding-top:18px">
+        <div style="text-align:center;padding:0 20px 18px">
+          <div
+            style="width:68px;height:68px;border-radius:50%;background:var(--brand-light);border:3px solid var(--brand);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:var(--brand);margin:0 auto 10px">
+            RK</div>
+          <div style="font-size:17px;font-weight:700">Rafi Kumar</div>
+          <div style="font-size:13px;color:var(--text2)">+91 98765 43210 · Banaganapalli</div>
+          <div style="display:flex;justify-content:center;gap:6px;margin-top:8px"><span class="pill pill-green">✓
+              Verified</span><span class="pill pill-brand">🎁 Rafi20</span></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">17</div>
+            <div class="stat-lbl">Total Bookings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">₹2,480</div>
+            <div class="stat-lbl">Total Spent</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">4</div>
+            <div class="stat-lbl">Fav Providers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">₹80</div>
+            <div class="stat-lbl">Referral Earned</div>
+          </div>
+        </div>
+        <div class="section-title" style="margin-top:8px">Saved Addresses</div>
+        <div class="card-row"><i class="ti ti-home" style="font-size:20px;color:var(--brand)" aria-hidden="true"></i>
+          <div class="row-info">
+            <div class="row-name">Home</div>
+            <div class="row-meta">12-3, MG Road, Banaganapalli</div>
+          </div>
+        </div>
+        <div class="card-row"><i class="ti ti-briefcase" style="font-size:20px;color:var(--blue)"
+            aria-hidden="true"></i>
+          <div class="row-info">
+            <div class="row-name">Office</div>
+            <div class="row-meta">Near Bus Stand, Kurnool Rd</div>
+          </div>
+        </div>
+        <div class="section-title">Quick Actions</div>
+        <div class="card-row" onclick="goTo('sc-sos')"><i class="ti ti-alert-triangle"
+            style="font-size:20px;color:var(--red)" aria-hidden="true"></i>
+          <div class="row-info">
+            <div class="row-name">SOS &amp; Safety</div>
+            <div class="row-meta">Manage trusted contacts</div>
+          </div>
+        </div>
+        <div class="card-row" onclick="goTo('sc-subs')"><i class="ti ti-refresh"
+            style="font-size:20px;color:var(--purple)" aria-hidden="true"></i>
+          <div class="row-info">
+            <div class="row-name">My Subscriptions</div>
+            <div class="row-meta">2 active plans</div>
+          </div>
+        </div>
+        <!-- Install shortcut in profile -->
+        <div class="section-title">App</div>
+        <div class="card-row" id="profile-install-row" style="display:none" onclick="showInstallPrompt()"><i
+            class="ti ti-device-mobile" style="font-size:20px;color:var(--brand)" aria-hidden="true"></i>
+          <div class="row-info">
+            <div class="row-name">Install App on Home Screen</div>
+            <div class="row-meta">Works offline · Faster access</div>
+          </div>
+          <div class="pill pill-brand">Install</div>
+        </div>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="goTo('sc-home')"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span>
+        </div>
+        <div class="nav-item" onclick="goTo('sc-bookings')"><i class="ti ti-calendar"
+            aria-hidden="true"></i><span>Bookings</span></div>
+        <div class="nav-item" onclick="goTo('sc-subs')"><i class="ti ti-refresh"
+            aria-hidden="true"></i><span>Subscribe</span></div>
+        <div class="nav-item active"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+      </nav>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="screen" id="sc-search">
+      <div class="top-bar">
+        <div class="back-btn" onclick="goTo('sc-home')">←</div><input class="form-input"
+          placeholder="Search service or provider..." style="flex:1;margin:0 8px 0 0">
+      </div>
+      <div class="scroll-body" style="padding-top:14px">
+        <div class="section-title">Quick Access</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;padding:0 20px 14px">
+          <div class="time-chip sel" onclick="goTo('sc-cabs')">🚗 Cabs</div>
+          <div class="time-chip" onclick="goTo('sc-auto')">🛺 Auto</div>
+          <div class="time-chip" onclick="startHS('Electrician','⚡')">⚡ Electrician</div>
+          <div class="time-chip">🔧 Plumber</div>
+          <div class="time-chip">❄️ AC Repair</div>
+          <div class="time-chip">💧 Water Can</div>
+        </div>
+        <div class="section-title">All Providers</div>
+        <div class="card-row" onclick="goTo('sc-cabs')">
+          <div class="av" style="background:#EFF6FF;color:var(--blue)">🚗</div>
+          <div class="row-info">
+            <div class="row-name">Cars Point — 6 Cabs</div>
+            <div class="row-meta">From ₹12/km · AC &amp; Non-AC</div>
+            <div class="trust-badges"><span class="trust-badge">✓ All Verified</span></div>
+          </div>
+          <div class="pill pill-blue">View</div>
+        </div>
+        <div class="card-row" onclick="goTo('sc-auto')">
+          <div class="av" style="background:#FFF0EB;color:var(--brand)">🛺</div>
+          <div class="row-info">
+            <div class="row-name">Suresh Kumar</div>
+            <div class="row-meta">Auto · 0.4 km · 4.9★</div>
+            <div class="trust-badges"><span class="trust-badge">✓ ID</span><span class="trust-badge">🔵 Police</span>
+            </div>
+          </div>
+          <div class="pill pill-green">Online</div>
+        </div>
+        <div class="card-row">
+          <div class="av" style="background:#FFFBEB;color:#B45309">⚡</div>
+          <div class="row-info">
+            <div class="row-name">Raju Electricals</div>
+            <div class="row-meta">Electrician · 0.9 km · 4.7★</div>
+            <div class="trust-badges"><span class="trust-badge">✓ ID</span><span class="trust-badge">🔵 Police</span>
+            </div>
+          </div>
+          <div class="pill pill-green">Online</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROVIDER -->
+    <div class="screen" id="sc-provider">
+      <div class="top-bar">
+        <div class="logo">Local<span>Link</span> <span
+            style="font-size:11px;background:var(--green-light);color:#14532D;padding:2px 7px;border-radius:10px;font-weight:700">Provider</span>
+        </div>
+        <div class="avatar-sm" style="background:var(--green-light);color:var(--green);border-color:var(--green)">RJ
+        </div>
+      </div>
+      <div class="scroll-body">
+        <div class="toggle-row" style="margin-top:14px">
+          <div>
+            <div style="font-size:14px;font-weight:700">Available for Jobs</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:2px" id="ptog-sub">Online · Accepting bookings
+            </div>
+          </div><button class="tsw" id="ptog" onclick="toggleProvider()" aria-label="Toggle availability"></button>
+        </div>
+        <div class="earnings-card">
+          <div class="earn-lbl">Today's Earnings</div>
+          <div class="earn-val">₹680</div>
+          <div class="earn-sub">4 jobs done · 3 pending · Monthly: ₹12,400</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">42</div>
+            <div class="stat-lbl">Jobs This Month</div>
+            <div class="stat-chg up">↑ 18%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" style="color:var(--green)">4.8</div>
+            <div class="stat-lbl">Your Rating</div>
+            <div class="stat-chg up">↑ 0.1</div>
+          </div>
+        </div>
+        <div class="section-title" style="margin-top:6px">New Booking Request</div>
+        <div class="job-req">
+          <div class="new-badge">NEW</div>
+          <div class="jrow" style="margin-top:8px"><i class="ti ti-user" aria-hidden="true"></i><strong>Sita
+              Devi</strong></div>
+          <div class="jrow"><i class="ti ti-tool" aria-hidden="true"></i><span>Electrical · Fan not working</span></div>
+          <div class="jrow"><i class="ti ti-map-pin" aria-hidden="true"></i><span>12-8 Station Road · 0.7 km</span>
+          </div>
+          <div class="jrow"><i class="ti ti-clock" aria-hidden="true"></i><span>Today 11:00 AM</span></div>
+          <div class="jrow"><i class="ti ti-currency-rupee" aria-hidden="true"></i><span>Est. ₹150–300</span></div>
+          <div class="jbtns"><button class="acc-btn"><i class="ti ti-check" aria-hidden="true"></i>
+              Accept</button><button class="dec-btn"><i class="ti ti-x" aria-hidden="true"></i> Decline</button></div>
+        </div>
+        <div class="section-title">New Cab Ride Request</div>
+        <div class="job-req" style="border-color:var(--blue)">
+          <div class="new-badge" style="background:var(--blue)">CAB</div>
+          <div class="jrow" style="margin-top:8px"><i class="ti ti-user" aria-hidden="true"></i><strong>Ramesh (4
+              passengers)</strong></div>
+          <div class="jrow"><i class="ti ti-car" aria-hidden="true"></i><span>Innova · Banaganapalli → Kurnool</span>
+          </div>
+          <div class="jrow"><i class="ti ti-route" aria-hidden="true"></i><span>28 km · Est. ₹560 · ₹20/km</span></div>
+          <div class="jrow"><i class="ti ti-clock" aria-hidden="true"></i><span>Now · 10 min to reach pickup</span>
+          </div>
+          <div class="jbtns"><button class="acc-btn"><i class="ti ti-check" aria-hidden="true"></i> Accept
+              Ride</button><button class="dec-btn"><i class="ti ti-x" aria-hidden="true"></i> Decline</button></div>
+        </div>
+        <div class="section-title">Upcoming Jobs</div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#FFFBEB">⚡</div>
+          <div class="row-info">
+            <div class="row-name">Ramaiah · Wiring Check</div>
+            <div class="row-meta">Today 2:00 PM · 1.2 km</div>
+          </div>
+          <div class="icon-btn g" style="width:36px;height:36px;font-size:15px"><i class="ti ti-phone"
+              aria-hidden="true"></i></div>
+        </div>
+        <div class="card-row">
+          <div class="av-sm" style="background:#FFFBEB">⚡</div>
+          <div class="row-info">
+            <div class="row-name">Lakshmi · Socket Repair</div>
+            <div class="row-meta">Today 4:30 PM · 0.5 km</div>
+          </div>
+          <div class="icon-btn g" style="width:36px;height:36px;font-size:15px"><i class="ti ti-phone"
+              aria-hidden="true"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="screen" id="sc-admin">
+      <div class="top-bar">
+        <div class="logo">Local<span>Link</span> <span
+            style="font-size:11px;background:var(--purple-light);color:#3B0764;padding:2px 7px;border-radius:10px;font-weight:700">Admin</span>
+        </div>
+        <div class="avatar-sm" style="background:var(--purple-light);color:var(--purple);border-color:var(--purple)">AD
+        </div>
+      </div>
+      <div class="scroll-body">
+        <div class="section-title" style="padding-top:14px">Platform Overview</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">1,248</div>
+            <div class="stat-lbl">Total Users</div>
+            <div class="stat-chg up">↑ 12% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" style="color:var(--green)">34</div>
+            <div class="stat-lbl">Active Providers</div>
+            <div class="stat-chg up">↑ 5 new</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">287</div>
+            <div class="stat-lbl">Total Bookings</div>
+            <div class="stat-chg up">↑ 23 today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">₹48,200</div>
+            <div class="stat-lbl">Revenue MTD</div>
+            <div class="stat-chg up">↑ ₹6,400</div>
+          </div>
+        </div>
+        <div class="section-title" style="margin-top:8px">Service Breakdown</div>
+        <div class="bar-chart">
+          <div class="bar-row"><span class="bar-lbl">Cab Rides</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:72%;background:var(--blue)"></div>
+            </div><span class="bar-val">72</span>
+          </div>
+          <div class="bar-row"><span class="bar-lbl">Auto Rides</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:88%"></div>
+            </div><span class="bar-val">88</span>
+          </div>
+          <div class="bar-row"><span class="bar-lbl">Electrician</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:62%"></div>
+            </div><span class="bar-val">62</span>
+          </div>
+          <div class="bar-row"><span class="bar-lbl">Plumber</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:45%"></div>
+            </div><span class="bar-val">45</span>
+          </div>
+          <div class="bar-row"><span class="bar-lbl">Water Can</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:38%;background:var(--green)"></div>
+            </div><span class="bar-val">38</span>
+          </div>
+          <div class="bar-row"><span class="bar-lbl">Subscriptions</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:30%;background:var(--purple)"></div>
+            </div><span class="bar-val">30</span>
+          </div>
+        </div>
+        <div class="section-title" style="margin-top:14px">Pending Provider Approvals</div>
+        <div
+          style="background:var(--card);border-radius:var(--radius);border:0.5px solid var(--border);padding:12px 16px;margin:0 20px 10px;display:flex;align-items:center;gap:9px">
+          <div class="av-sm" style="background:#EFF6FF;color:var(--blue)">❄️</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700">Prasad AC Service</div>
+            <div style="font-size:11px;color:var(--text2)">AC Repair · Docs pending</div>
+          </div>
+          <div style="display:flex;gap:5px"><button class="approve-btn">✓ Approve</button><button
+              class="reject-btn">✕</button></div>
+        </div>
+        <div
+          style="background:var(--card);border-radius:var(--radius);border:0.5px solid var(--border);padding:12px 16px;margin:0 20px 10px;display:flex;align-items:center;gap:9px">
+          <div class="av-sm" style="background:#EFF6FF;color:var(--blue)">🚗</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700">Krishnaiah Cabs</div>
+            <div style="font-size:11px;color:var(--text2)">2 cars · Cars Point · Docs uploaded</div>
+          </div>
+          <div style="display:flex;gap:5px"><button class="approve-btn">✓ Approve</button><button
+              class="reject-btn">✕</button></div>
+        </div>
+        <div class="section-title" style="margin-top:6px">Platform Health</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" style="color:var(--green)">94%</div>
+            <div class="stat-lbl">Completion Rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">4.7</div>
+            <div class="stat-lbl">Avg Satisfaction</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">6 min</div>
+            <div class="stat-lbl">Avg Match Time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">₹1,240</div>
+            <div class="stat-lbl">Subscription MRR</div>
+          </div>
+        </div>
+        <div style="height:16px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ─── App Logic (original) ───
+    const CAB_RATES = { VK: 14, RM: 12, SR: 16, ND: 15, PR: 12, BJ: 20 };
+    const BASE_KM = 28;
+    let selectedCabData = null;
+    let providerOnline = true;
+
+    function goTo(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function switchMod(mod) {
+      document.querySelectorAll('.mod-tab').forEach((t, i) => {
+        t.classList.toggle('active', ['customer', 'provider', 'admin'][i] === mod);
+      });
+      const map = { customer: 'sc-home', provider: 'sc-provider', admin: 'sc-admin' };
+      goTo(map[mod]);
+    }
+
+    function startHS(svc, icon) {
+      document.getElementById('hs-title').textContent = 'Book ' + svc + ' ' + icon;
+      document.getElementById('hs-form').classList.remove('hidden');
+      document.getElementById('hs-srch').classList.add('hidden');
+      document.getElementById('hs-done').classList.add('hidden');
+      goTo('sc-hs');
+    }
+
+    function autoSearch() {
+      document.getElementById('auto-form').classList.add('hidden');
+      document.getElementById('auto-srch').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('auto-srch').classList.add('hidden');
+        document.getElementById('auto-done').classList.remove('hidden');
+      }, 2600);
+    }
+
+    function hsSearch() {
+      document.getElementById('hs-form').classList.add('hidden');
+      document.getElementById('hs-srch').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('hs-srch').classList.add('hidden');
+        document.getElementById('hs-done').classList.remove('hidden');
+      }, 2400);
+    }
+
+    function selTime(el) {
+      document.querySelectorAll('.time-chip').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel');
+    }
+
+    function updateFare() {
+      const rates = { VK: 14, RM: 12, SR: 16, ND: 15, PR: 12, BJ: 20 };
+      Object.keys(rates).forEach(k => {
+        const el = document.getElementById('fare-' + k);
+        if (el) el.textContent = 'Est. ₹' + Math.round(rates[k] * BASE_KM);
+      });
+    }
+
+    function filterCabs(type, el) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.cab-card').forEach(c => {
+        const t = c.dataset.type || '';
+        c.style.display = (type === 'all' || t.includes(type)) ? 'block' : 'none';
+      });
+    }
+
+    function selectCab(el, name, car, initials, plate, type) {
+      document.querySelectorAll('.cab-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedCabData = { name, car, initials, plate, type };
+      const sec = document.getElementById('cab-confirm-section');
+      sec.classList.remove('hidden');
+      const rate = CAB_RATES[initials] || 14;
+      const fare = Math.round(rate * BASE_KM);
+      sec.querySelector('#cab-selected-summary').textContent =
+        '✓ Selected: ' + car + ' with ' + name + ' · ₹' + rate + '/km · Est. total ₹' + (fare + 10);
+    }
+
+    function bookCab() {
+      if (!selectedCabData) return;
+      document.getElementById('cab-confirm-section').classList.add('hidden');
+      document.querySelectorAll('.cab-card').forEach(c => c.style.display = 'none');
+      document.querySelector('.filter-row').style.display = 'none';
+      document.getElementById('cab-searching').classList.remove('hidden');
+      document.getElementById('cab-notify-msg').textContent = 'Confirming with ' + selectedCabData.name + '...';
+      setTimeout(() => {
+        document.getElementById('cab-searching').classList.add('hidden');
+        document.getElementById('cab-assigned').classList.remove('hidden');
+        const d = selectedCabData;
+        document.getElementById('cab-driver-nm').textContent =
+          ({ VK: 'Venkateswara Rao', RM: 'Ramesh Kumar', SR: 'Srinivas Reddy', ND: 'Nagarjuna Naidu', PR: 'Prasad Rao', BJ: 'Balaji Raju' })[d.initials] || d.name;
+        document.getElementById('cab-car-det').textContent = d.car + ' · ' + d.plate;
+        const rate = CAB_RATES[d.initials] || 14;
+        const base = Math.round(rate * BASE_KM);
+        document.getElementById('fare-rate-disp').textContent = '₹' + rate + '/km';
+        document.getElementById('base-fare-disp').textContent = '₹' + base;
+        document.getElementById('total-fare-disp').textContent = '₹' + (base + 10);
+      }, 2200);
+    }
+
+    function triggerSOS() {
+      document.getElementById('sos-sent').classList.remove('hidden');
+      setTimeout(() => document.getElementById('sos-sent').classList.add('hidden'), 4000);
+    }
+
+    function toggleSub(id) {
+      document.getElementById(id).classList.toggle('off');
+    }
+
+    function toggleProvider() {
+      providerOnline = !providerOnline;
+      const btn = document.getElementById('ptog');
+      const sub = document.getElementById('ptog-sub');
+      btn.classList.toggle('off', !providerOnline);
+      sub.textContent = providerOnline ? 'Online · Accepting bookings' : 'Offline · Not accepting';
+    }
+
+    // ─── PWA: Service Worker Registration ───
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('[LocalLink] SW registered:', reg.scope))
+          .catch(err => console.warn('[LocalLink] SW failed:', err));
+      });
+    }
+
+    // ─── PWA: Splash Screen ───
+    window.addEventListener('DOMContentLoaded', () => {
+      const splash = document.getElementById('pwa-splash');
+      // Hide splash after fonts/icons load (min 1.2s, max 2.5s)
+      const hideSplash = () => {
+        splash.classList.add('hidden');
+        setTimeout(() => { splash.style.display = 'none'; }, 600);
+      };
+      // Wait for at least 1.2s so splash feels intentional
+      setTimeout(hideSplash, 1200);
+    });
+
+    // ─── PWA: Install Prompt (Android/Chrome) ───
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      // Show install banner after 3 seconds
+      setTimeout(() => {
+        document.getElementById('install-banner').classList.add('visible');
+      }, 3000);
+      // Also show install row in profile
+      const profileRow = document.getElementById('profile-install-row');
+      if (profileRow) profileRow.style.display = 'flex';
+    });
+
+    document.getElementById('install-accept-btn').addEventListener('click', () => {
+      showInstallPrompt();
+    });
+
+    document.getElementById('install-dismiss-btn').addEventListener('click', () => {
+      document.getElementById('install-banner').classList.remove('visible');
+    });
+
+    function showInstallPrompt() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(choice => {
+          if (choice.outcome === 'accepted') {
+            document.getElementById('install-banner').classList.remove('visible');
+            document.getElementById('profile-install-row').style.display = 'none';
+          }
+          deferredInstallPrompt = null;
+        });
+      }
+    }
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('install-banner').classList.remove('visible');
+      deferredInstallPrompt = null;
+    });
+
+    // ─── PWA: iOS Install Hint ───
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+    if (isIOS && !isInStandaloneMode) {
+      const iosHintShown = sessionStorage.getItem('ll-ios-hint');
+      if (!iosHintShown) {
+        setTimeout(() => {
+          document.getElementById('ios-hint').classList.add('show');
+          sessionStorage.setItem('ll-ios-hint', '1');
+        }, 4000);
+      }
+    }
+
+    document.getElementById('ios-hint-close').addEventListener('click', () => {
+      document.getElementById('ios-hint').classList.remove('show');
+    });
+
+    // ─── PWA: Offline / Online Detection ───
+    function showToast(id, duration = 3500) {
+      const el = document.getElementById(id);
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), duration);
+    }
+
+    window.addEventListener('offline', () => showToast('offline-toast', 5000));
+    window.addEventListener('online', () => showToast('online-toast', 3000));
+
+    // Show offline toast on load if already offline
+    if (!navigator.onLine) showToast('offline-toast', 5000);
+
+    // ─── Handle hash-based deep links (from manifest shortcuts) ───
+    if (location.hash) {
+      const target = location.hash.replace('#', '');
+      const el = document.getElementById(target);
+      if (el) {
+        setTimeout(() => goTo(target), 1300); // after splash
+      }
+    }
+  </script>
+</body>
+
+</html>
